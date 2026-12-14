@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendario | Alan: Ping Pong Master</title>
+  <meta name="description" content="Reservá un turno para jugar un partido contra Alan, el Maestro del ping pong.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/onest-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="Alan: Ping Pong Master - Inicio"><img src="img/logo.svg" alt="Alan: Ping Pong Master" width="115" height="22"></a>
+    <nav class="main-nav" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="calendario.html" aria-current="page">Calendario</a>
+    </nav>
+    <a class="btn-pill header-cta" href="index.html#registro">Registrar Partido</a>
+    <button class="menu-toggle" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu-movil"><span></span></button>
+  </header>
+  <div class="mobile-menu" id="menu-movil" role="dialog" aria-modal="true" aria-label="Menú">
+    <button class="close" type="button" aria-label="Cerrar menú"></button>
+    <nav aria-label="Principal móvil">
+      <a href="index.html">Inicio</a>
+      <a href="calendario.html" aria-current="page">Calendario</a>
+    </nav>
+    <a class="btn-pill" href="index.html#registro">Registrar Partido</a>
+  </div>
+
+  <main class="calendario">
+    <article class="service-card reveal">
+      <img src="img/slot.webp" alt="" width="444" height="297">
+      <div class="service-body">
+        <h2>Slot de Ping Pong</h2>
+        <p class="service-desc">Preparate para perder ante el Maestro</p>
+        <hr>
+        <p class="service-meta" id="duracion">30 min</p>
+      </div>
+    </article>
+
+    <section class="booking reveal" aria-labelledby="booking-title">
+      <h3 id="booking-title">Reservá tu partido</h3>
+
+      <div class="booking-step">
+        <span class="label">Fecha</span>
+        <div class="week-nav">
+          <button type="button" id="prev-week" aria-label="Semana anterior">‹</button>
+          <span id="week-label"></span>
+          <button type="button" id="next-week" aria-label="Semana siguiente">›</button>
+        </div>
+        <div class="days" id="days"></div>
+      </div>
+
+      <div class="booking-step">
+        <span class="label">Horario</span>
+        <div class="slots" id="slots"><p class="empty">Elegí un día para ver los horarios.</p></div>
+      </div>
+
+      <form class="booking-step" id="form-reserva" hidden novalidate>
+        <p class="booking-summary" id="resumen"></p>
+        <div class="field">
+          <label class="req" for="r-nombre">Nombre</label>
+          <input type="text" id="r-nombre" name="nombre" required maxlength="60" autocomplete="name">
+        </div>
+        <div class="field">
+          <label class="req" for="r-contacto">WhatsApp o email</label>
+          <input type="text" id="r-contacto" name="contacto" required maxlength="80" autocomplete="email">
+        </div>
+        <button class="btn-rect" type="submit">Reservar ahora</button>
+      </form>
+      <p class="form-msg" id="reserva-msg" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Alan: Ping Pong Master. Todos los derechos reservados.</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/calendario.js"></script>
+</body>
+</html>

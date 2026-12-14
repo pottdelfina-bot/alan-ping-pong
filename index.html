@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inicio | Alan: Ping Pong Master</title>
+  <meta name="description" content="Alan: Ping Pong Master. Dominando la mesa, un set a la vez. Ranking, estadísticas y registro de partidos.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/onest-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="img/hero.webp" as="image">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="Alan: Ping Pong Master - Inicio"><img src="img/logo.svg" alt="Alan: Ping Pong Master" width="115" height="22"></a>
+    <nav class="main-nav" aria-label="Principal">
+      <a href="index.html" aria-current="page">Inicio</a>
+      <a href="calendario.html">Calendario</a>
+    </nav>
+    <a class="btn-pill header-cta" href="index.html#registro">Registrar Partido</a>
+    <button class="menu-toggle" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu-movil"><span></span></button>
+  </header>
+  <div class="mobile-menu" id="menu-movil" role="dialog" aria-modal="true" aria-label="Menú">
+    <button class="close" type="button" aria-label="Cerrar menú"></button>
+    <nav aria-label="Principal móvil">
+      <a href="index.html" aria-current="page">Inicio</a>
+      <a href="calendario.html">Calendario</a>
+    </nav>
+    <a class="btn-pill" href="index.html#registro">Registrar Partido</a>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-box" role="img" aria-label="Ilustración estilo cómic de una persona jugando al ping pong, golpeando un saque.">
+        <h1 class="reveal">ALAN: PING PONG MASTER</h1>
+        <p class="reveal">Dominando la mesa, un set a la vez.</p>
+        <a class="btn-pill reveal" href="#rankings">Ver Rankings</a>
+      </div>
+    </section>
+
+    <!-- La victoria legendaria -->
+    <section class="victoria">
+      <div class="victoria-text">
+        <h2 class="reveal">LA VICTORIA LEGENDARIA</h2>
+        <p class="reveal">El aire en el salón era denso, cargado de expectación. Alan, con la paleta firme y la mirada fija, enfrentó a Sebastián en un duelo que ya es leyenda. Cada servicio era un proyectil, cada respuesta una obra de arte táctica. Al final, un revés fulminante de Alan rompió la defensa de Sebastián, asegurando una victoria histórica que resonará por siempre en las mesas de este deporte.</p>
+      </div>
+      <div class="victoria-media">
+        <img class="reveal" src="img/victoria-1.webp" alt="" width="524" height="294" loading="lazy">
+        <img class="reveal" src="img/victoria-2.webp" alt="" width="496" height="278" loading="lazy">
+      </div>
+    </section>
+
+    <!-- Estadísticas y rankings -->
+    <section class="stats" id="rankings" aria-label="Estadísticas y Rankings">
+      <div class="card ranking reveal">
+        <h3>Ranking Global</h3>
+        <ol class="ranking-list" id="ranking-list" aria-live="polite"></ol>
+      </div>
+      <div class="stats-side">
+        <div class="card winrate reveal">
+          <h5>Win Rate</h5>
+          <div class="winrate-circle"><p id="winrate">0%</p></div>
+          <div class="winrate-detail" id="winrate-detail"></div>
+        </div>
+        <div class="card oponentes reveal">
+          <h5>Top Oponentes</h5>
+          <ul id="top-oponentes"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Registrar desafío -->
+    <section class="registro" id="registro" aria-label="Registro de Partidos">
+      <div class="registro-text">
+        <h2 class="reveal">REGISTRAR DESAFÍO</h2>
+        <p class="reveal">Añade oponentes y personaliza sus avatares. No olvides registrar esa épica victoria contra Sebastián y mantener tu leyenda viva.</p>
+      </div>
+      <form class="card form-card reveal" id="form-partido" novalidate>
+        <div class="field">
+          <label class="req" for="f-nombre">Nombre del contrincante</label>
+          <input type="text" id="f-nombre" name="nombre" placeholder="¿A quién derrotó Alan?" list="lista-jugadores" required maxlength="40" autocomplete="off">
+          <datalist id="lista-jugadores"></datalist>
+        </div>
+        <fieldset class="field" style="border:0;padding:0;margin-inline:0">
+          <legend class="label req" style="padding:0">Avatar del rival</legend>
+          <div class="radios" id="f-avatares"></div>
+        </fieldset>
+        <fieldset class="field" style="border:0;padding:0;margin-inline:0">
+          <legend class="label req" style="padding:0">¿Quién ganó?</legend>
+          <div class="radios stack">
+            <label class="radio"><input type="radio" name="ganador" value="alan" required> Alan, el maestro</label>
+            <label class="radio"><input type="radio" name="ganador" value="rival"> El contrincante</label>
+          </div>
+        </fieldset>
+        <div class="field-row">
+          <div class="field">
+            <label class="req" for="f-partidas">Partidas totales</label>
+            <input type="number" id="f-partidas" name="partidas_totales" min="1" max="99" inputmode="numeric" required>
+          </div>
+          <div class="field">
+            <label class="req" for="f-victorias">Victorias de Alan</label>
+            <input type="number" id="f-victorias" name="victorias_alan" min="0" max="99" inputmode="numeric" required>
+          </div>
+        </div>
+        <div class="field">
+          <label class="req" for="f-marcador">Marcador final</label>
+          <input type="text" id="f-marcador" name="marcador" placeholder="Ej: 21-15, 21-19" required maxlength="60">
+        </div>
+        <div class="field">
+          <label for="f-cronica">Crónica de la victoria</label>
+          <textarea id="f-cronica" name="cronica" placeholder="Cuéntanos sobre el duelo inolvidable (como aquel contra Sebastián)..." maxlength="1000"></textarea>
+        </div>
+        <div class="field">
+          <label class="req" for="f-pass">Contraseña de administrador</label>
+          <input type="password" id="f-pass" name="password" required autocomplete="current-password">
+        </div>
+        <button class="btn-rect" type="submit">Registrar victoria</button>
+        <p class="form-msg" id="form-msg" role="status"></p>
+      </form>
+    </section>
+
+    <!-- Llamado final -->
+    <section class="cta">
+      <h2 class="reveal">¿Listo para el siguiente set?</h2>
+      <a class="btn-dark reveal" href="calendario.html">¡Reta al maestro!</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Alan: Ping Pong Master. Todos los derechos reservados.</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

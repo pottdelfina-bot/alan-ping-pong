@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Administración | Alan: Ping Pong Master</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="Alan: Ping Pong Master - Inicio"><img src="img/logo.svg" alt="Alan: Ping Pong Master" width="115" height="22"></a>
+    <nav class="main-nav" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="calendario.html">Calendario</a>
+    </nav>
+  </header>
+
+  <main class="admin">
+    <h1>Administración</h1>
+
+    <!-- Ingreso -->
+    <form class="card" id="login" novalidate>
+      <h2>Ingresar</h2>
+      <div class="field">
+        <label for="l-pass">Contraseña de administrador</label>
+        <input type="password" id="l-pass" autocomplete="current-password" required>
+      </div>
+      <button class="btn-rect" type="submit">Entrar</button>
+      <p class="form-msg" id="login-msg" role="status"></p>
+    </form>
+
+    <div id="panel" hidden>
+      <p class="form-msg" id="panel-msg" role="status" style="position:sticky;top:83px;background:var(--bg);z-index:5"></p>
+
+      <!-- Jugadores -->
+      <section class="card">
+        <h2>Jugadores y puntaje inicial</h2>
+        <p class="hint">El puntaje del ranking es el puntaje inicial más los puntos por cada partido ganado. Todos empiezan en 0: cargá acá los datos iniciales.</p>
+        <div style="overflow-x:auto"><table>
+          <thead><tr><th>Nombre</th><th>Avatar</th><th>Puntos iniciales</th><th>Total actual</th><th></th></tr></thead>
+          <tbody id="t-jugadores"></tbody>
+        </table></div>
+        <form id="nuevo-jugador" class="grid2" style="margin-top:20px" novalidate>
+          <div class="field"><label for="nj-nombre">Nuevo jugador</label><input type="text" id="nj-nombre" maxlength="40" placeholder="Nombre"></div>
+          <div class="field"><label for="nj-avatar">Avatar</label><select id="nj-avatar"></select></div>
+          <div class="field"><label for="nj-puntos">Puntos iniciales</label><input type="number" id="nj-puntos" value="0"></div>
+          <div class="field" style="align-self:end"><button class="btn-rect" type="submit">Agregar jugador</button></div>
+        </form>
+      </section>
+
+      <!-- Win rate -->
+      <section class="card">
+        <h2>Win Rate de Alan y puntos por victoria</h2>
+        <p class="hint">El Win Rate se calcula solo: (partidos ganados iniciales + ganados registrados) ÷ (partidos jugados iniciales + registrados). Si Alan ya tenía partidos antes de usar el sitio, cargalos acá.</p>
+        <form id="f-stats" class="grid2" novalidate>
+          <div class="field"><label for="s-jugados">Partidos jugados iniciales</label><input type="number" id="s-jugados" min="0"></div>
+          <div class="field"><label for="s-ganados">Partidos ganados iniciales</label><input type="number" id="s-ganados" min="0"></div>
+          <div class="field"><label for="s-pts">Puntos por partido ganado</label><input type="number" id="s-pts" min="0"></div>
+          <div class="field" style="align-self:end"><button class="btn-rect" type="submit">Guardar</button></div>
+        </form>
+        <p class="hint" id="s-actual"></p>
+      </section>
+
+      <!-- Avatares -->
+      <section class="card">
+        <h2>Avatares</h2>
+        <p class="hint">Cada avatar tiene un nombre y una imagen opcional (se achica automáticamente). Sin imagen se muestra la inicial del jugador.</p>
+        <div style="overflow-x:auto"><table>
+          <thead><tr><th>Imagen</th><th>Nombre</th><th>Cambiar imagen</th><th></th></tr></thead>
+          <tbody id="t-avatares"></tbody>
+        </table></div>
+        <form id="nuevo-avatar" class="grid2" style="margin-top:20px" novalidate>
+          <div class="field"><label for="na-nombre">Nuevo avatar</label><input type="text" id="na-nombre" maxlength="30" placeholder="Nombre"></div>
+          <div class="field"><label for="na-img">Imagen (opcional)</label><input type="file" id="na-img" accept="image/*"></div>
+          <div class="field"><button class="btn-rect" type="submit">Agregar avatar</button></div>
+        </form>
+      </section>
+
+      <!-- Partidos -->
+      <section class="card">
+        <h2>Partidos registrados</h2>
+        <div style="overflow-x:auto"><table>
+          <thead><tr><th>Fecha</th><th>Rival</th><th>Ganó</th><th>Partidas</th><th>Vict. Alan</th><th>Marcador</th><th></th></tr></thead>
+          <tbody id="t-partidos"></tbody>
+        </table></div>
+      </section>
+
+      <!-- Calendario -->
+      <section class="card">
+        <h2>Calendario de turnos</h2>
+        <form id="f-cal" novalidate>
+          <fieldset class="field" style="border:0;padding:0;margin-inline:0">
+            <legend class="label" style="padding:0">Días disponibles</legend>
+            <div class="radios" id="c-dias" style="grid-template-columns:repeat(7,auto);justify-content:start;gap:12px 20px"></div>
+          </fieldset>
+          <div class="grid2">
+            <div class="field"><label for="c-ini">Desde</label><input type="time" id="c-ini" step="900"></div>
+            <div class="field"><label for="c-fin">Hasta</label><input type="time" id="c-fin" step="900"></div>
+            <div class="field"><label for="c-dur">Duración del turno (minutos)</label><input type="number" id="c-dur" min="10" max="240"></div>
+            <div class="field"><label for="c-sem">Semanas visibles hacia adelante</label><input type="number" id="c-sem" min="1" max="26"></div>
+          </div>
+          <button class="btn-rect" type="submit">Guardar horarios</button>
+        </form>
+        <h2 style="margin-top:32px">Reservas</h2>
+        <div style="overflow-x:auto"><table>
+          <thead><tr><th>Fecha</th><th>Hora</th><th>Nombre</th><th>Contacto</th><th></th></tr></thead>
+          <tbody id="t-reservas"></tbody>
+        </table></div>
+      </section>
+
+      <!-- Contraseña -->
+      <section class="card">
+        <h2>Cambiar contraseña</h2>
+        <form id="f-pass" class="grid2" novalidate>
+          <div class="field"><label for="p-nueva">Nueva contraseña (mínimo 8 caracteres)</label><input type="password" id="p-nueva" minlength="8" autocomplete="new-password"></div>
+          <div class="field" style="align-self:end"><button class="btn-rect" type="submit">Cambiar</button></div>
+        </form>
+        <button class="btn-link" type="button" id="salir">Cerrar sesión</button>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
