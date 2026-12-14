@@ -14,8 +14,8 @@ create table if not exists public.ajustes (
   alan_jugados_iniciales int not null default 0 check (alan_jugados_iniciales >= 0),
   alan_ganados_iniciales int not null default 0 check (alan_ganados_iniciales >= 0),
   dias int[] not null default '{1,2,3,4,5}',
-  hora_inicio time not null default '18:00',
-  hora_fin time not null default '21:00',
+  hora_inicio time not null default '10:00',
+  hora_fin time not null default '16:00',
   duracion int not null default 30 check (duracion between 10 and 240),
   semanas int not null default 4 check (semanas between 1 and 26),
   zona_horaria text not null default 'America/Argentina/Buenos_Aires'

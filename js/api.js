@@ -9,8 +9,8 @@
     alan_jugados_iniciales: 0,
     alan_ganados_iniciales: 0,
     dias: [1, 2, 3, 4, 5],      // 0 = domingo … 6 = sábado
-    hora_inicio: "18:00",
-    hora_fin: "21:00",
+    hora_inicio: "10:00",
+    hora_fin: "16:00",
     duracion: 30,               // minutos por turno
     semanas: 4                  // cuántas semanas hacia adelante se puede reservar
   };
